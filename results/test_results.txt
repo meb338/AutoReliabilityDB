@@ -1,0 +1,291 @@
+
+======================================================================
+RUNNING: test_connection.py
+======================================================================
+Database connection successful!
+Database: auto_reliability
+Version: PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit
+
+======================================================================
+RUNNING: test_queries.py
+======================================================================
+
+======================================================================
+Q1 - Vehicle Search
+======================================================================
+Status: PASS
+Rows returned: 41
+Runtime: 47.31 ms
+
+ vehicle_id               vin manufacturer model_name  model_year  engine  current_mileage
+       1787 SIM00000000001787    Chevrolet   Colorado        2015 3.6L V6            54494
+       2885 SIM00000000002885    Chevrolet   Colorado        2015 3.6L V6            53911
+       4175 SIM00000000004175    Chevrolet   Colorado        2015 3.6L V6            96778
+
+======================================================================
+Q2 - Common Failures
+======================================================================
+Status: PASS
+Rows returned: 50
+Runtime: 28.60 ms
+
+     component    category  failure_count  average_repair_cost
+     Fuel Pump Fuel System           2108               760.20
+   Spark Plugs      Engine           2073               744.72
+Shock Absorber  Suspension           2069               761.03
+
+======================================================================
+Q3 - Failure Mileage
+======================================================================
+Status: PASS
+Rows returned: 50
+Runtime: 25.08 ms
+
+       component  failure_count  average_failure_mileage  minimum_mileage  maximum_mileage
+    Engine Mount           2040                  75898.0             5861           285796
+      Ball Joint           2017                  76761.0             5983           296313
+Torque Converter           2047                  77350.0             7155           290339
+
+======================================================================
+Q4 - Manufacturer Costs
+======================================================================
+Status: PASS
+Rows returned: 20
+Runtime: 200.21 ms
+
+manufacturer  vehicles_with_service  service_count  average_service_cost  total_maintenance_cost  cost_per_vehicle
+         GMC                    571           5710                111.76               638171.60           1117.64
+       Dodge                    596           5960                111.48               664446.92           1114.84
+         Ram                    641           6410                111.30               713424.48           1112.99
+
+======================================================================
+Q5 - Maintenance Recommendations
+======================================================================
+Status: PASS
+Rows returned: 8
+Runtime: 3.39 ms
+
+       component      service_type  current_mileage  last_service_mileage last_service_date  interval_miles  interval_months  next_service_mileage next_service_date  estimated_cost  miles_remaining  days_remaining          status
+Cabin Air Filter       Replacement           156784               28043.0        2013-06-07           15000               12                 43043        2014-06-07            40.0          -113741           -4563             Due
+     Brake Fluid Fluid Replacement           156784               54085.0        2016-02-28           30000               36                 84085        2019-02-28           110.0           -72699           -2836             Due
+     Spark Plugs       Replacement           156784                   NaN              None          100000               84                100000        2017-07-01           200.0           -56784           -3443 Due - No Record
+
+======================================================================
+Q6 - Reliability Rankings
+======================================================================
+Status: PASS
+Rows returned: 385
+Runtime: 178.46 ms
+
+manufacturer model_name  model_year  vehicle_count  total_failures  failures_per_vehicle  repair_cost_per_vehicle  reliability_rank
+   Chevrolet  Silverado        2016             61             254                 4.164                  2957.71                 1
+   Chevrolet     Malibu        2015             51             216                 4.235                  3143.26                 2
+       Honda      Civic        2010             58             249                 4.293                  3296.77                 3
+
+======================================================================
+Q7 - Ownership Costs
+======================================================================
+Status: PASS
+Rows returned: 1
+Runtime: 1.66 ms
+
+ vehicle_id manufacturer model_name  model_year  current_mileage  maintenance_count  failure_count  maintenance_cost  repair_cost  total_cost
+          1        Mazda     Mazda3        2010           156784                 14              4            1336.8      1783.01     3119.81
+
+======================================================================
+Q8 - Repeated Failures
+======================================================================
+Status: PASS
+Rows returned: 500
+Runtime: 117.49 ms
+
+ vehicle_id manufacturer model_name  model_year           component  failure_count  total_repair_cost
+       7455          Ram       1500        2016  Wheel Speed Sensor              4            1669.84
+      15522          BMW       328i        2011 Catalytic Converter              4            1275.18
+       8328       Toyota    Corolla        2011    Exhaust Manifold              4             901.30
+
+======================================================================
+Q9 - JSONB Diagnostic Search
+======================================================================
+Status: PASS
+Rows returned: 500
+Runtime: 15.10 ms
+
+ report_id  vehicle_id manufacturer model_name  model_year report_date  mileage diagnostic_code battery_voltage coolant_temperature
+     50001       20001         Audi         A4        2020  2026-11-30    60000           P0300            12.6                90.0
+     33657       12574        Volvo       XC60        2012  2026-11-28   173587           P0300           13.71               100.8
+     21976       15835       Toyota      Camry        2011  2026-11-28   202693           P0300           14.32               107.9
+
+======================================================================
+Q10 - Mileage Distribution
+======================================================================
+Status: PASS
+Rows returned: 616
+Runtime: 96.81 ms
+
+ component  mileage_start  mileage_end  failure_count  average_repair_cost
+ABS Module              0        24999            202               780.87
+ABS Module          25000        49999            503               754.08
+ABS Module          50000        74999            433               688.24
+
+======================================================================
+Maintenance History
+======================================================================
+Status: PASS
+Rows returned: 14
+Runtime: 1.18 ms
+
+ record_id  component service_type service_date  mileage  cost     notes
+    200021 Engine Oil   Oil Change   2026-12-01   156784  65.0          
+    200022 Engine Oil   Oil Change   2026-12-01   156784  65.0          
+    200019 Engine Oil   Oil Change   2026-12-01   156784  65.0 Live Demo
+
+======================================================================
+Dashboard Summary
+======================================================================
+Status: PASS
+Rows returned: 1
+Runtime: 30.57 ms
+
+ total_vehicles  total_models  maintenance_records  failure_records  diagnostic_reports  average_repair_cost  average_service_cost
+          20001           385               200004           100001               50001               753.13                109.92
+
+======================================================================
+TEST SUMMARY
+======================================================================
+Passed: 12/12
+Failed: 0/12
+
+======================================================================
+RUNNING: test_transactions.py
+======================================================================
+============================================================
+TRANSACTION AND INTEGRITY TESTS
+============================================================
+[PASS] Successful transaction commit
+[PASS] Automatic mileage update
+[PASS] Automatic audit record creation
+[PASS] Negative repair/service cost rejected
+[PASS] Complete rollback of failed transaction
+[PASS] Invalid vehicle foreign key rejected
+[PASS] Original dataset restored
+
+============================================================
+TEST SUMMARY
+============================================================
+Passed: 7/7
+Failed: 0/7
+
+======================================================================
+RUNNING: test_extended_queries.py
+======================================================================
+[PASS] Vehicle Model Catalog            385 rows |    44.22 ms
+[PASS] Component Catalog                 50 rows |     2.08 ms
+[PASS] Maintenance Record Lookup          1 rows |     2.03 ms
+[PASS] Failure History                    4 rows |     2.55 ms
+[PASS] Diagnostic History                 4 rows |     2.40 ms
+[PASS] Audit History                     20 rows |     3.05 ms
+[PASS] Individual Record Audit            1 rows |     1.02 ms
+[PASS] Vehicle Comparison                 3 rows |     3.92 ms
+[PASS] Vehicle ID Bounds                  1 rows |     0.81 ms
+
+============================================================
+Passed: 9/9
+Failed: 0/9
+============================================================
+
+======================================================================
+RUNNING: test_crud.py
+======================================================================
+=================================================================
+EXTENDED CRUD INTEGRATION TESTS
+=================================================================
+[PASS] Vehicle registration
+[PASS] Duplicate VIN rejected
+[PASS] Maintenance record created
+[PASS] Maintenance record updated
+[PASS] Audit preserves previous values
+[PASS] Audit preserves updated values
+[PASS] Update trigger adjusts mileage
+[PASS] Failure record created
+[PASS] JSONB diagnostic created
+[PASS] JSONB nested values preserved
+[PASS] Ownership cost aggregation correct
+[PASS] Next oil change mileage correct
+[PASS] Maintenance record deleted
+[PASS] Complete CRUD audit history retained
+[PASS] Deletion preserves previous record
+
+Temporary test data removed.
+
+=================================================================
+TEST SUMMARY
+=================================================================
+Passed: 15/15
+Failed: 0/15
+
+======================================================================
+RUNNING: test_validation.py
+======================================================================
+test_empty_service_type (__main__.ValidationTests.test_empty_service_type) ... ok
+test_fractional_mileage (__main__.ValidationTests.test_fractional_mileage) ... ok
+test_future_date (__main__.ValidationTests.test_future_date) ... ok
+test_infinite_cost (__main__.ValidationTests.test_infinite_cost) ... ok
+test_invalid_diagnostic (__main__.ValidationTests.test_invalid_diagnostic) ... ok
+test_invalid_json_structure (__main__.ValidationTests.test_invalid_json_structure) ... ok
+test_invalid_severity (__main__.ValidationTests.test_invalid_severity) ... ok
+test_invalid_vin_characters (__main__.ValidationTests.test_invalid_vin_characters) ... ok
+test_nan_cost (__main__.ValidationTests.test_nan_cost) ... ok
+test_negative_cost (__main__.ValidationTests.test_negative_cost) ... ok
+test_negative_mileage (__main__.ValidationTests.test_negative_mileage) ... ok
+test_short_vin (__main__.ValidationTests.test_short_vin) ... ok
+test_valid_cost (__main__.ValidationTests.test_valid_cost) ... ok
+test_valid_date (__main__.ValidationTests.test_valid_date) ... ok
+test_valid_diagnostic (__main__.ValidationTests.test_valid_diagnostic) ... ok
+test_valid_mileage (__main__.ValidationTests.test_valid_mileage) ... ok
+test_valid_severity (__main__.ValidationTests.test_valid_severity) ... ok
+test_valid_vin (__main__.ValidationTests.test_valid_vin) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.001s
+
+OK
+
+======================================================================
+RUNNING: health_check.py
+======================================================================
+======================================================================
+AUTORELIABILITYDB SYSTEM HEALTH CHECK
+======================================================================
+[PASS] Database connectivity
+[PASS] Nine required tables
+[PASS] No orphaned maintenance records
+[PASS] No orphaned failure records
+[PASS] No orphaned diagnostic reports
+[PASS] No negative maintenance costs
+[PASS] No negative repair costs
+[PASS] No duplicate VINs
+[PASS] Valid JSONB documents
+[PASS] Four required triggers enabled
+[PASS] Seven required indexes present
+[PASS] Vehicle mileage consistency
+[PASS] Maintenance records have audit history
+======================================================================
+Passed: 13/13
+Failed: 0
+======================================================================
+
+======================================================================
+COMPLETE SYSTEM TEST SUMMARY
+======================================================================
+[PASS] test_connection.py                 0.52s
+[PASS] test_queries.py                    3.41s
+[PASS] test_transactions.py               0.75s
+[PASS] test_extended_queries.py           2.73s
+[PASS] test_crud.py                       0.89s
+[PASS] test_validation.py                 2.09s
+[PASS] health_check.py                    0.82s
+----------------------------------------------------------------------
+Test suites passed: 7/7
+Total time: 11.22s
+======================================================================

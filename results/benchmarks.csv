@@ -1,0 +1,5 @@
+experiment,index,baseline_median_ms,optimized_median_ms,baseline_mean_ms,optimized_mean_ms,baseline_std_ms,optimized_std_ms,baseline_buffers,optimized_buffers,baseline_scan,optimized_scan,speedup,improvement_percent,index_size_kb,repetitions
+maintenance_lookup,idx_maintenance_vehicle,5.8195,0.016,5.84215,0.0175,0.15623843957234088,0.004489754418322021,2566.0,9.0,Seq Scan,"Bitmap Heap Scan, Bitmap Index Scan",363.71875,99.7250622905748,1856.0,20
+maintenance_mileage_range,idx_maintenance_vehicle_mileage,37.679500000000004,0.019,43.33895,0.0204,25.48445606427779,0.003978891673238721,2566.0,9.0,Seq Scan,"Bitmap Heap Scan, Bitmap Index Scan",1983.1315789473688,99.9495747024244,4408.0,20
+jsonb_diagnostic_search,idx_diagnostics_json,4.7585,1.2599999999999998,4.8245000000000005,1.284,0.19380416051153013,0.06436164271234522,1563.0,1525.0,Seq Scan,"Bitmap Heap Scan, Bitmap Index Scan",3.776587301587302,73.52106756330777,760.0,20
+failure_history,idx_failure_covering,3.003,0.0095,3.0856500000000002,0.00975,0.2751618232011273,0.0018027756377319948,1333.0,4.0,Seq Scan,Index Only Scan,316.10526315789474,99.68364968364968,3984.0,20
